@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrankCast</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b14;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:25px 16px;
+}
+h1{font-size:42px;color:#00eaff;text-shadow:0 0 18px #00eaff}
+p{color:#a9c5d5}
+.panel{
+ max-width:500px;margin:22px auto;padding:22px;
+ background:#101d2b;border:1px solid #00dff5;
+ border-radius:18px;box-shadow:0 0 18px #00bcd455;
+}
+input{
+ width:100%;padding:15px;margin:10px 0;
+ border-radius:10px;border:1px solid #00dff5;
+ background:#07121e;color:white;font-size:16px;
+}
+button{
+ width:100%;padding:15px;margin:8px 0;
+ border:0;border-radius:10px;
+ background:#00dff5;color:#001018;
+ font-size:17px;font-weight:bold;
+}
+button:active{transform:scale(.98)}
+#message{color:#00eaff;min-height:24px}
+.small{font-size:12px;color:#7895a8}
+</style>
+</head>
+<body>
+<h1>PRANKCAST</h1>
+<p>One link. One screen. Big surprise.</p>
+
+<div class="panel">
+<h2>📺 Connect a device</h2>
+<p>Receiver setup is coming next.</p>
+<button onclick="document.getElementById('help').scrollIntoView()">
+Set up my TV
+</button>
+</div>
+
+<div class="panel">
+<h2>▶️ Find a YouTube video</h2>
+<input id="search" placeholder="Search YouTube...">
+<button onclick="searchVideo()">Search YouTube</button>
+</div>
+
+<div class="panel">
+<h2>🔗 Choose a video</h2>
+<input id="video" placeholder="Paste a YouTube video link">
+<button onclick="prepareVideo()">Prepare video</button>
+<p id="message"></p>
+<div id="qr"></div>
+</div>
+
+<div class="panel" id="help">
+<h2>How PrankCast works</h2>
+<p>1. Set up the TV receiver.</p>
+<p>2. Connect your phone and TV.</p>
+<p>3. Choose a video.</p>
+<p>4. Send it to the TV.</p>
+<p class="small">The TV owner must enable the receiver first.</p>
+</div>
+
+<script>
+function searchVideo(){
+ const q=document.getElementById("search").value.trim();
+ if(!q){alert("Type something to search!");return;}
+ location.href="https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+}
+function prepareVideo(){
+ const url=document.getElementById("video").value.trim();
+ const valid=/^(https?:\/\/)?(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)[\w-]+/.test(url);
+ if(!valid){
+  document.getElementById("message").textContent="Please enter a valid YouTube video link.";
+  return;
+ }
+ document.getElementById("message").textContent="Video link ready! Receiver connection is the next step.";
+ document.getElementById("qr").innerHTML=
+ '<img alt="Video link QR code" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(url)+'">';
+}
+</script>
+</body>
+</html>
